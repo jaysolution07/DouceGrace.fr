@@ -960,7 +960,7 @@ async function payWithStripe() {
       return;
     }
     setOrderBtn(false, '💳 Payer par carte');
-    alert(data && data.message ? data.message : 'Le paiement n\'a pas pu être lancé. Réessayez.');
+    alert((data && (data.message || data.error)) ? (data.message || data.error) : 'Le paiement n\'a pas pu être lancé. Réessayez.');
   } catch (e) {
     setOrderBtn(false, '💳 Payer par carte');
     console.error('Erreur paiement', e);
@@ -1264,40 +1264,73 @@ async function sendSpecialRequest() {
   let fileName = "";
 
   if (file) {
+    if (file.size > 1500000) {
+      alert("Le fichier dépasse 1,5 Mo.");
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = 'Envoyer ✉️';
+      sendBtn.style.opacity = '1';
+      sendBtn.style.pointerEvents = 'auto';
+      return;
+    }
+    if (!/^(image\/jpeg|image\/png|image\/webp|application\/pdf)$/.test(file.type)) {
+      alert("Format accepté : photo JPG, PNG, WEBP ou PDF.");
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = 'Envoyer ✉️';
+      sendBtn.style.opacity = '1';
+      sendBtn.style.pointerEvents = 'auto';
+      return;
+    }
     fileName = file.name;
-    fileBase64 = await toBase64(file);
+    try {
+      fileBase64 = await toBase64(file);
+    } catch (e) {
+      sendBtn.disabled = false;
+      sendBtn.innerHTML = 'Envoyer ✉️';
+      sendBtn.style.opacity = '1';
+      sendBtn.style.pointerEvents = 'auto';
+      alert("Impossible de lire le fichier.");
+      return;
+    }
   }
 
-  fetch(GAS_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      action: "specialRequest",
-      name,
-      phone,
-      email,
-      message,
-      requestedDate,
-      budget,
-      fileName,
-      fileBase64
-    })
-  }).catch((e) => {
+  let data = null;
+  try {
+    const res = await fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "specialRequest",
+        name,
+        phone,
+        email,
+        message,
+        requestedDate,
+        budget,
+        fileName,
+        fileBase64
+      })
+    });
+    data = await res.json();
+  } catch (e) {
     console.error(e);
-    showToast("⚠️ Petit souci lors de l'envoi", true);
-  });
+  }
+  if (!data || !data.success) {
+    sendBtn.disabled = false;
+    sendBtn.innerHTML = 'Envoyer ✉️';
+    sendBtn.style.opacity = '1';
+    sendBtn.style.pointerEvents = 'auto';
+    alert((data && data.error) || "La demande n'a pas pu être envoyée. Réessayez.");
+    return;
+  }
 
   document.getElementById('special-request-modal-content').innerHTML = `
     <div class="success-state">
       <div class="success-icon">✂️</div>
       <h3>Demande envoyée !</h3>
       <p>
-        Merci <strong>${name}</strong> 💛<br><br>
+        Merci <strong>${escapeHtml(name)}</strong> 💛<br><br>
         Votre demande spéciale a bien été transmise à Douce Grâce.<br>
-        Elle reviendra vers vous au <strong>${phone}</strong> ou par email
+        Elle reviendra vers vous au <strong>${escapeHtml(phone)}</strong> ou par email
         pour échanger sur votre projet.
       </p>
       <br>
