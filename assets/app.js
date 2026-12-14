@@ -176,7 +176,20 @@ let appliedPromo = null;
 let appliedPromoCode = "";
 let promoMessage = "";
 // ── CONFIG LIVRAISON (lue depuis le backend, modifiable dans le portail admin) ──
-let SHIP_CONFIG = { shippingFee: 5.99, freeShippingMin: 60 };
+// Le 60 € du code ne sert que si le serveur ne répond pas. On ne l'affiche pas :
+// au changement de page on reprend le dernier seuil connu (75 € aujourd'hui),
+// sinon le bandeau reste masqué jusqu'à la réponse.
+function lireConfigLivraison() {
+  const garde = lireCache('doucegrace_livraison_v2');
+  const item = garde && garde.items && garde.items[0];
+  if (!item || item.shippingFee == null || item.freeShippingMin == null) return null;
+  const shippingFee = Number(item.shippingFee);
+  const freeShippingMin = Number(item.freeShippingMin);
+  if (!isFinite(shippingFee) || !isFinite(freeShippingMin)) return null;
+  return { shippingFee: shippingFee, freeShippingMin: freeShippingMin };
+}
+let SHIP_CONFIG = lireConfigLivraison() || { shippingFee: 5.99, freeShippingMin: 60 };
+let SHIP_CONFIG_READY = lireConfigLivraison() !== null;
 function computeShipping(subtotalAfterPromo) {
   return subtotalAfterPromo >= SHIP_CONFIG.freeShippingMin ? 0 : SHIP_CONFIG.shippingFee;
 }
@@ -189,7 +202,7 @@ function cartAfterPromo() {
 }
 function updateShipBanner() {
   const info = document.getElementById('ship-info');
-  if (!info) return;
+  if (!info || !SHIP_CONFIG_READY) return;
   const after = cartAfterPromo();
   if (after >= SHIP_CONFIG.freeShippingMin) {
     info.classList.add('free');
@@ -200,24 +213,28 @@ function updateShipBanner() {
     info.innerHTML = "🚚 Livraison offerte dès " + String(SHIP_CONFIG.freeShippingMin).replace('.', ',') + " € d'achat" + (cart.length ? " — plus que " + rest + " €" : "") + " · France métropolitaine";
   }
 }
-async function loadShipConfig() {
-  try {
-    const data = await fetchJson(GAS_URL + '?action=getConfig', DELAI_MAX);
-    if (data && data.shippingFee != null) SHIP_CONFIG = data;
-    else {
-      const garde = lireCache('doucegrace_livraison_v1');
-      if (garde) SHIP_CONFIG = garde.items[0] || SHIP_CONFIG;
-    }
-  } catch (e) {
-    console.warn('Config livraison indisponible', e);
-    const garde = lireCache('doucegrace_livraison_v1');
-    if (garde) SHIP_CONFIG = garde.items[0] || SHIP_CONFIG;
-  }
-  try { ecrireCache('doucegrace_livraison_v1', [SHIP_CONFIG]); } catch (e) {}
+function showShipBanner() {
   const info = document.getElementById('ship-info');
   if (info) info.classList.add('show');
   document.body.classList.add('ship-info-on');
   updateShipBanner();
+}
+async function loadShipConfig() {
+  if (SHIP_CONFIG_READY) showShipBanner();
+  try {
+    const data = await fetchJson(GAS_URL + '?action=getConfig', DELAI_MAX);
+    if (data && data.shippingFee != null && data.freeShippingMin != null) {
+      SHIP_CONFIG = {
+        shippingFee: Number(data.shippingFee),
+        freeShippingMin: Number(data.freeShippingMin)
+      };
+      SHIP_CONFIG_READY = true;
+      try { ecrireCache('doucegrace_livraison_v2', [SHIP_CONFIG]); } catch (e) {}
+    }
+  } catch (e) {
+    console.warn('Config livraison indisponible', e);
+  }
+  if (SHIP_CONFIG_READY) showShipBanner();
 }
 // ══════════════════════════════════
 //  PAGE NAVIGATION
