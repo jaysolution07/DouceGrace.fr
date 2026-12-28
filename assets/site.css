@@ -197,12 +197,13 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(30,45,74,0.08); }
   width: clamp(180px, 35vw, 260px);
   margin-bottom: 32px;
   opacity: 1;
+  filter: drop-shadow(0 4px 24px rgba(30,45,74,0.12));
 }
 .hero-logo .logo-final {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 4px 24px rgba(30,45,74,0.12));
+  transition: opacity 0.45s ease;
 }
 .hero-logo canvas {
   position: absolute;
@@ -210,21 +211,14 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(30,45,74,0.08); }
   width: 100%;
   height: 100%;
   pointer-events: none;
+  transition: opacity 0.45s ease;
 }
 .hero-logo.is-playing .logo-final { opacity: 0; }
 .hero-logo.is-playing canvas { opacity: 1; }
-.hero-logo:not(.is-playing) canvas { display: none; }
-.hero.logo-intro .hero-title { animation-delay: 3.25s; }
-.hero.logo-intro .hero-sub { animation-delay: 3.4s; }
-.hero.logo-intro .hero-desc { animation-delay: 3.55s; }
-.hero.logo-intro .hero-cta { animation-delay: 3.7s; }
+.hero-logo:not(.is-playing) canvas { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .hero-logo canvas { display: none; }
   .hero-logo .logo-final { opacity: 1; }
-  .hero.logo-intro .hero-title,
-  .hero.logo-intro .hero-sub,
-  .hero.logo-intro .hero-desc,
-  .hero.logo-intro .hero-cta { animation-delay: 0.2s; }
 }
 @keyframes floatIn {
   from { opacity: 0; transform: translateY(20px); }

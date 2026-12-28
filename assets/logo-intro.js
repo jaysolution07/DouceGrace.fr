@@ -29,6 +29,10 @@
     });
   }
 
+  function easeInOut(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
   function easeOut(t) {
     return 1 - Math.pow(1 - t, 3);
   }
@@ -41,16 +45,17 @@
     if (progress <= 0) return;
     const start = -Math.PI * 0.72;
     const sweep = Math.PI * 1.86;
+    const drawn = easeOut(progress);
     ctx.save();
     ctx.lineCap = "round";
     ctx.strokeStyle = "rgba(255,255,255,0.95)";
-    ctx.shadowColor = "rgba(255,255,255,0.95)";
-    ctx.shadowBlur = 22;
+    ctx.shadowColor = "rgba(255,255,255,0.9)";
+    ctx.shadowBlur = 18;
     ctx.lineWidth = 8;
     ctx.beginPath();
-    ctx.arc(CIRCLE.x, CIRCLE.y, CIRCLE.r, start, start + sweep * progress, false);
+    ctx.arc(CIRCLE.x, CIRCLE.y, CIRCLE.r, start, start + sweep * drawn, false);
     ctx.stroke();
-    ctx.shadowBlur = 8;
+    ctx.shadowBlur = 7;
     ctx.lineWidth = 5;
     ctx.strokeStyle = "#fff";
     ctx.stroke();
@@ -60,7 +65,7 @@
   function drawDots(alpha) {
     if (alpha <= 0) return;
     ctx.save();
-    ctx.globalAlpha = alpha;
+    ctx.globalAlpha = easeOut(alpha);
     ctx.strokeStyle = "#fff";
     ctx.shadowColor = "rgba(255,255,255,0.9)";
     ctx.shadowBlur = 12;
@@ -92,7 +97,6 @@
     load(sources.logo),
   ]).then(([paper, body, white, blue, stork, text, logo]) => {
     root.classList.add("is-playing");
-    hero.classList.add("logo-intro");
     const start = performance.now();
 
     function drawStork(t, x, y, flap) {
@@ -101,11 +105,10 @@
       if (flap <= 0.02) {
         ctx.drawImage(stork, 0, 0, SIZE, SIZE);
       } else {
-        const beat = Math.sin(t / 145);
+        const beat = Math.sin(t / 210);
         ctx.drawImage(body, 0, 0, SIZE, SIZE);
-        // Canvas angles run opposite to the preview rotations, which already match the logo.
-        drawWing(white, [410, 272], -beat * 0.20 * flap);
-        drawWing(blue, [558, 312], beat * 0.24 * flap);
+        drawWing(white, [410, 272], -beat * 0.16 * flap);
+        drawWing(blue, [558, 312], beat * 0.18 * flap);
       }
       ctx.restore();
     }
@@ -115,39 +118,39 @@
       ctx.clearRect(0, 0, SIZE, SIZE);
       ctx.drawImage(paper, 0, 0, SIZE, SIZE);
 
-      const fly = easeOut(clamp(t / 2100));
-      const flap = 1 - easeOut(clamp((t - 1750) / 450));
+      const fly = easeInOut(clamp(t / 2600));
+      const flap = 1 - easeInOut(clamp((t - 2100) / 700));
       // The stork faces left, so it enters from the right, beak first.
-      const x = 560 - fly * 560;
-      const bob = Math.sin(t / 145) * 10 * flap;
-      const y = -36 + fly * 36 + bob;
+      const x = 540 * (1 - fly);
+      const arc = Math.sin(fly * Math.PI) * 22;
+      const bob = Math.sin(t / 210) * 6 * flap;
+      const y = -18 + fly * 18 - arc + bob;
       drawStork(t, x, y, flap);
 
-      drawCircle(clamp((t - 2000) / 1100));
-      const finish = clamp((t - 3020) / 280);
+      drawCircle(clamp((t - 2300) / 1400));
+      const finish = clamp((t - 3500) / 520);
       drawDots(finish);
       if (finish > 0) {
         ctx.save();
-        ctx.globalAlpha = finish;
+        ctx.globalAlpha = easeOut(finish);
         ctx.drawImage(text, 0, 0, SIZE, SIZE);
         ctx.restore();
       }
 
-      const reveal = clamp((t - 3320) / 360);
+      const reveal = clamp((t - 3920) / 520);
       if (reveal > 0) {
         ctx.save();
-        ctx.globalAlpha = reveal;
+        ctx.globalAlpha = easeInOut(reveal);
         ctx.drawImage(logo, 0, 0, SIZE, SIZE);
         ctx.restore();
       }
 
-      if (t < 3780) requestAnimationFrame(frame);
+      if (t < 4560) requestAnimationFrame(frame);
       else root.classList.remove("is-playing");
     }
 
     requestAnimationFrame(frame);
   }).catch(() => {
     root.classList.remove("is-playing");
-    hero.classList.remove("logo-intro");
   });
 })();
