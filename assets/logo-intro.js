@@ -12,7 +12,10 @@
   const CIRCLE = { x: 396.66, y: 412.38, r: 358.36 };
   const sources = {
     paper: "assets/logo-paper.jpg",
-    body: "assets/logo-body.png",
+    torso: "assets/logo-torso.png",
+    head: "assets/logo-head.png",
+    bundle: "assets/logo-bundle.png",
+    legs: "assets/logo-legs.png",
     white: "assets/logo-wing-white.png",
     blue: "assets/logo-wing-blue.png",
     stork: "assets/logo-stork.png",
@@ -78,7 +81,7 @@
     ctx.restore();
   }
 
-  function drawWing(img, pivot, angle) {
+  function drawPart(img, pivot, angle) {
     ctx.save();
     ctx.translate(pivot[0], pivot[1]);
     ctx.rotate(angle);
@@ -89,26 +92,49 @@
 
   Promise.all([
     load(sources.paper),
-    load(sources.body),
+    load(sources.torso),
+    load(sources.head),
+    load(sources.bundle),
+    load(sources.legs),
     load(sources.white),
     load(sources.blue),
     load(sources.stork),
     load(sources.text),
     load(sources.logo),
-  ]).then(([paper, body, white, blue, stork, text, logo]) => {
+  ]).then(([paper, torso, head, bundle, legs, white, blue, stork, text, logo]) => {
     root.classList.add("is-playing");
     const start = performance.now();
 
-    function drawStork(t, x, y, flap) {
+    function drawStork(t, x, y, flap, fly) {
+      const beat = Math.sin(t / 280);
+      const lag = Math.sin(t / 280 - 0.9);
+      const settle = flap;
+      // She faces left, so a clockwise tilt lowers the beak on the approach.
+      const pitch = ((1 - fly) * 0.055 + beat * 0.04) * settle;
+      const bob = beat * 18 * settle;
+      const surge = Math.max(0, -beat) * 7 * settle;
+
       ctx.save();
-      ctx.translate(x, y);
+      ctx.translate(x - surge, y + bob);
+      ctx.translate(470, 360);
+      ctx.rotate(pitch);
+      ctx.translate(-470, -360);
+
       if (flap <= 0.02) {
         ctx.drawImage(stork, 0, 0, SIZE, SIZE);
       } else {
-        const beat = Math.sin(t / 210);
-        ctx.drawImage(body, 0, 0, SIZE, SIZE);
-        drawWing(white, [410, 272], -beat * 0.16 * flap);
-        drawWing(blue, [558, 312], beat * 0.18 * flap);
+        drawPart(legs, [575, 432], lag * 0.1 * settle);
+        ctx.drawImage(torso, 0, 0, SIZE, SIZE);
+        drawPart(white, [410, 272], -beat * 0.2 * flap);
+        drawPart(blue, [558, 312], beat * 0.22 * flap);
+
+        ctx.save();
+        ctx.translate(392, 368);
+        ctx.rotate((-pitch * 0.65 + lag * 0.028) * settle);
+        ctx.translate(-392, -368);
+        ctx.drawImage(head, 0, 0, SIZE, SIZE);
+        drawPart(bundle, [188, 318], lag * 0.14 * settle);
+        ctx.restore();
       }
       ctx.restore();
     }
@@ -118,17 +144,16 @@
       ctx.clearRect(0, 0, SIZE, SIZE);
       ctx.drawImage(paper, 0, 0, SIZE, SIZE);
 
-      const fly = easeInOut(clamp(t / 2600));
-      const flap = 1 - easeInOut(clamp((t - 2100) / 700));
+      const fly = easeInOut(clamp(t / 2800));
+      const flap = 1 - easeInOut(clamp((t - 2300) / 800));
       // The stork faces left, so it enters from the right, beak first.
-      const x = 540 * (1 - fly);
-      const arc = Math.sin(fly * Math.PI) * 22;
-      const bob = Math.sin(t / 210) * 6 * flap;
-      const y = -18 + fly * 18 - arc + bob;
-      drawStork(t, x, y, flap);
+      const x = 560 * (1 - fly);
+      const arc = Math.sin(fly * Math.PI) * 30;
+      const y = -22 + fly * 22 - arc;
+      drawStork(t, x, y, flap, fly);
 
-      drawCircle(clamp((t - 2300) / 1400));
-      const finish = clamp((t - 3500) / 520);
+      drawCircle(clamp((t - 2500) / 1400));
+      const finish = clamp((t - 3700) / 520);
       drawDots(finish);
       if (finish > 0) {
         ctx.save();
@@ -137,7 +162,7 @@
         ctx.restore();
       }
 
-      const reveal = clamp((t - 3920) / 520);
+      const reveal = clamp((t - 4120) / 520);
       if (reveal > 0) {
         ctx.save();
         ctx.globalAlpha = easeInOut(reveal);
@@ -145,7 +170,7 @@
         ctx.restore();
       }
 
-      if (t < 4560) requestAnimationFrame(frame);
+      if (t < 4760) requestAnimationFrame(frame);
       else root.classList.remove("is-playing");
     }
 
