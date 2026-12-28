@@ -214,10 +214,10 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(30,45,74,0.08); }
 .hero-logo.is-playing .logo-final { opacity: 0; }
 .hero-logo.is-playing canvas { opacity: 1; }
 .hero-logo:not(.is-playing) canvas { display: none; }
-.hero.logo-intro .hero-title { animation-delay: 2.55s; }
-.hero.logo-intro .hero-sub { animation-delay: 2.7s; }
-.hero.logo-intro .hero-desc { animation-delay: 2.85s; }
-.hero.logo-intro .hero-cta { animation-delay: 3s; }
+.hero.logo-intro .hero-title { animation-delay: 3.25s; }
+.hero.logo-intro .hero-sub { animation-delay: 3.4s; }
+.hero.logo-intro .hero-desc { animation-delay: 3.55s; }
+.hero.logo-intro .hero-cta { animation-delay: 3.7s; }
 @media (prefers-reduced-motion: reduce) {
   .hero-logo canvas { display: none; }
   .hero-logo .logo-final { opacity: 1; }
