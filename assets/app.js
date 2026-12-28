@@ -788,7 +788,7 @@ function openOrder() {
 const sendBtn = document.getElementById('send-order-btn');
 if (sendBtn) {
   sendBtn.disabled = false;
-  sendBtn.innerHTML = '💳 Payer par carte';
+  sendBtn.innerHTML = 'Payer et commander';
   sendBtn.style.opacity = '1';
   sendBtn.style.pointerEvents = 'auto';
 }
@@ -939,6 +939,15 @@ async function payWithStripe() {
     alert('Merci de renseigner votre nom et téléphone.');
     return;
   }
+  if (!f.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) {
+    alert('Merci de renseigner un email valide pour recevoir la confirmation de commande.');
+    return;
+  }
+  const cgv = document.getElementById('order-cgv');
+  if (!cgv || !cgv.checked) {
+    alert('Merci d’accepter les conditions générales de vente avant de payer.');
+    return;
+  }
   if (f.deliveryMode === 'relay') {
     if (!f.relayName) {
       alert('Merci de choisir un point relais (bouton « Chercher ») ou d’indiquer votre relais préféré.');
@@ -948,11 +957,7 @@ async function payWithStripe() {
     alert('Merci de renseigner votre adresse de livraison complète (adresse, code postal, ville).');
     return;
   }
-  if (f.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) {
-    alert('Merci de renseigner un email valide.');
-    return;
-  }
-  setOrderBtn(true, '💳 Redirection sécurisée…');
+  setOrderBtn(true, 'Redirection sécurisée…');
   const sub = cartSubtotal();
   const after = sub - (appliedPromo ? sub * (appliedPromo / 100) : 0);
   const shipping = computeShipping(after);
@@ -967,6 +972,7 @@ async function payWithStripe() {
         promoCode: appliedPromoCode || '',
         promoReduction: appliedPromo || 0,
         shipping,
+        acceptedCgv: true,
         items: cart.map(i => ({ id: i.id, name: i.name, fabric: i.fabric || '', qty: i.qty, unitPrice: i.price })),
         siteUrl
       })
@@ -976,10 +982,10 @@ async function payWithStripe() {
       window.location.href = data.url;
       return;
     }
-    setOrderBtn(false, '💳 Payer par carte');
+    setOrderBtn(false, 'Payer et commander');
     alert((data && (data.message || data.error)) ? (data.message || data.error) : 'Le paiement n\'a pas pu être lancé. Réessayez.');
   } catch (e) {
-    setOrderBtn(false, '💳 Payer par carte');
+    setOrderBtn(false, 'Payer et commander');
     console.error('Erreur paiement', e);
     alert('Erreur lors du lancement du paiement. Réessayez dans un instant.');
   }

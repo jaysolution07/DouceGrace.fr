@@ -1291,6 +1291,65 @@ body.ship-info-on .shop-header { padding-top: 135px; }
   transform: translateY(0);
 }
 
+/* ── pages légales ── */
+.legal-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 120px 24px 48px;
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 15px;
+}
+.legal-page h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  color: var(--navy);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.legal-page h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  color: var(--navy);
+  margin: 28px 0 8px;
+}
+.legal-page a { color: var(--navy); }
+.legal-page ul { padding-left: 20px; margin: 8px 0 12px; }
+.legal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  padding: 28px 20px 40px;
+  background: var(--navy);
+}
+.legal-footer a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 12px; letter-spacing: 0.5px; }
+.site-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  justify-content: center;
+  margin-top: 12px;
+}
+.site-legal-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 11px; }
+.order-delay, .cgv-accept {
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.5;
+  margin: 10px 0;
+}
+.cgv-accept { display: flex; gap: 8px; align-items: flex-start; }
+.cgv-accept input { margin-top: 3px; }
+.withdraw-form { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+.withdraw-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--navy); }
+.withdraw-form input, .withdraw-form textarea {
+  border: 1px solid var(--beige-dark);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+}
+.withdraw-result { margin-top: 16px; color: var(--navy); }
+
 /* ── pages multiples ── */
 .shop-title { margin: 0 0 8px; }
 .nav-links a.active { color: var(--navy); }

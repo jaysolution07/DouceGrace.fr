@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renoncer au contrat | Douce Grâce Créations</title>
+<meta name="description" content="Formulaire de rétractation en ligne pour une commande Douce Grâce Créations.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jaysolution07.github.io/DouceGrace.fr/retractation/">
+<link rel="stylesheet" href="../assets/site.css?v=20261228a">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600&family=Dancing+Script:wght@600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav id="main-nav">
+  <a class="nav-brand" href="../">Douce Grâce</a>
+  <ul class="nav-links">
+    <li><a href="../">Accueil</a></li>
+    <li><a href="../boutique/">Boutique</a></li>
+    <li><a href="../tissus/">Tissus</a></li>
+    <li><a href="../#contact">Contact</a></li>
+  </ul>
+</nav>
+<main class="legal-page">
+  <h1>Renoncer au contrat ici</h1>
+  <p>Vous pouvez vous rétracter d’une commande de pièces en stock dans les 14 jours suivant la réception. Les créations confectionnées selon vos spécifications ou nettement personnalisées ne sont pas concernées.</p>
+  <form id="withdraw-form" class="withdraw-form">
+    <label>Nom et prénom<input id="wd-name" required maxlength="80"></label>
+    <label>Email<input id="wd-email" type="email" required maxlength="120"></label>
+    <label>Téléphone<input id="wd-phone" required maxlength="20"></label>
+    <label>Numéro de commande<input id="wd-order" required maxlength="40" placeholder="Ex. DG-123456"></label>
+    <label>Date de commande ou de réception<input id="wd-date" maxlength="40"></label>
+    <label>Articles concernés<textarea id="wd-items" required maxlength="1000"></textarea></label>
+    <label class="cgv-accept"><input id="wd-confirm" type="checkbox" required> <span>Je confirme vouloir me rétracter de ce contrat.</span></label>
+    <button class="btn btn-primary" type="submit" id="wd-submit">Confirmer la rétractation</button>
+  </form>
+  <p id="wd-result" class="withdraw-result" hidden></p>
+  <p>Vous pouvez aussi écrire à <a href="mailto:doucegrace.creations@gmail.com">doucegrace.creations@gmail.com</a> ou utiliser le formulaire type des <a href="../cgv/">CGV</a>.</p>
+</main>
+<footer class="legal-footer">
+  <a href="../mentions-legales/">Mentions légales</a>
+  <a href="../cgv/">CGV</a>
+  <a href="../confidentialite/">Confidentialité</a>
+  <a href="../retractation/">Renoncer au contrat ici</a>
+</footer>
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbzC2zM9G4rgXWK5YyFpIw4b6xQDciw_FbMvZ3Sq_oefyeXOGTHBIh-xzUW-f4bc4NLw/exec";
+document.getElementById("withdraw-form").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const btn = document.getElementById("wd-submit");
+  const result = document.getElementById("wd-result");
+  btn.disabled = true;
+  btn.textContent = "Envoi…";
+  try {
+    const res = await fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "submitWithdrawal",
+        name: document.getElementById("wd-name").value.trim(),
+        email: document.getElementById("wd-email").value.trim(),
+        phone: document.getElementById("wd-phone").value.trim(),
+        orderId: document.getElementById("wd-order").value.trim(),
+        orderDate: document.getElementById("wd-date").value.trim(),
+        items: document.getElementById("wd-items").value.trim(),
+        confirmed: document.getElementById("wd-confirm").checked
+      })
+    });
+    const data = await res.json();
+    result.hidden = false;
+    if (data && data.success) {
+      document.getElementById("withdraw-form").hidden = true;
+      result.textContent = "Rétractation enregistrée le " + (data.receivedAt || "") + ". Un accusé de réception vient de vous être envoyé par email.";
+    } else {
+      result.textContent = (data && (data.message || data.error)) || "La demande n'a pas pu être envoyée. Écrivez à doucegrace.creations@gmail.com.";
+      btn.disabled = false;
+      btn.textContent = "Confirmer la rétractation";
+    }
+  } catch (err) {
+    result.hidden = false;
+    result.textContent = "La demande n'a pas pu être envoyée. Écrivez à doucegrace.creations@gmail.com.";
+    btn.disabled = false;
+    btn.textContent = "Confirmer la rétractation";
+  }
+});
+</script>
+</body>
+</html>

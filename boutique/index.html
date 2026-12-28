@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="dns-prefetch" href="https://script.google.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=6b8c4678">
+<link rel="stylesheet" href="../assets/site.css?v=20261228a">
 
 <!-- Données structurées JSON-LD (référencement Google) -->
 <script type="application/ld+json">
@@ -116,8 +116,14 @@
   </div>
   <div>📞 07 50 48 38 18</div>
 </div>
-<div style="margin-bottom:8px;">📍 07700 Gras (Ardèche)</div>
-    © 2025 Douce Grâce · Tous droits réservés
+<div style="margin-bottom:8px;">📍 382 chemin de Gadis, 07700 Gras (Ardèche)</div>
+    <div class="site-legal-links">
+      <a href="../mentions-legales/">Mentions légales</a>
+      <a href="../cgv/">CGV</a>
+      <a href="../confidentialite/">Confidentialité</a>
+      <a href="../retractation/">Renoncer au contrat ici</a>
+    </div>
+    <div style="margin-top:12px;">© 2026 Douce Grâce · Tous droits réservés</div>
   </footer>
 </div>
 
@@ -130,11 +136,11 @@
   <div class="cart-items" id="cart-items"></div>
   <div class="cart-foot" id="cart-foot" style="display:none;">
     <div class="cart-total">
-      <span class="cart-total-label">Total estimé (TTC hors frais de port)</span>
+      <span class="cart-total-label">Total</span>
       <span class="cart-total-amount" id="cart-total">0 €</span>
     </div>
     <p class="cart-note">💡 Paiement en ligne sécurisé par carte (ou Apple Pay, Google Pay).</p>
-    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="openOrder()">Envoyer ma commande →</button>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="openOrder()">Commander →</button>
   </div>
 </div>
 
@@ -160,8 +166,8 @@
       <input id="order-phone" placeholder="06 12 34 56 78" />
     </div>
     <div class="form-group">
-      <label>Email</label>
-      <input id="order-email" type="email" placeholder="marie@email.com" />
+      <label>Email *</label>
+      <input id="order-email" type="email" placeholder="marie@email.com" required />
     </div>
 
     <div class="form-group">
@@ -213,8 +219,13 @@
       <textarea id="order-note" placeholder="Ex : taille 38, hauteur 165cm, livraison souhaitée avant le…"></textarea>
     </div>
 
+    <p class="order-delay">Pièces en stock : expédition sous 5 jours ouvrés après paiement. Livraison ensuite en France métropolitaine, à domicile ou en point relais.</p>
+    <label class="cgv-accept">
+      <input type="checkbox" id="order-cgv" />
+      <span>J’ai lu et j’accepte les <a href="../cgv/" target="_blank" rel="noopener">CGV</a> et la <a href="../confidentialite/" target="_blank" rel="noopener">politique de confidentialité</a>.</span>
+    </label>
     <div class="modal-actions">
-      <button class="btn btn-primary" id="send-order-btn" onclick="payWithStripe()">💳 Payer par carte</button>
+      <button class="btn btn-primary" id="send-order-btn" onclick="payWithStripe()">Payer et commander</button>
       <button class="btn btn-outline" onclick="closeOrder()">Annuler</button>
     </div>
     <p style="text-align:center;font-size:11px;color:var(--text-light);margin-top:14px;">
@@ -279,6 +290,6 @@
 </div>
 
 <div id="toast" class="toast"></div>
-<script src="../assets/app.js?v=20261214a"></script>
+<script src="../assets/app.js?v=20261228a"></script>
 </body>
 </html>
