@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="dns-prefetch" href="https://script.google.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261228a">
+<link rel="stylesheet" href="assets/site.css?v=20261228b">
 
 <!-- Données structurées JSON-LD (référencement Google) -->
 <script type="application/ld+json">
@@ -104,8 +104,9 @@
   <section class="hero">
 <canvas id="hero-canvas"></canvas>
     <!-- Logo PNG -->
-    <div class="hero-logo">
-      <img src="dglog.jpg" alt="Douce Grâce Créations" style="width:clamp(180px,35vw,260px);height:auto;filter:drop-shadow(0 4px 24px rgba(30,45,74,0.12));animation:floatIn 1s 0.2s ease forwards;opacity:0;">
+    <div class="hero-logo" id="hero-logo">
+      <img class="logo-final" src="dglog.jpg" alt="Douce Grâce Créations">
+      <canvas id="logo-intro" width="832" height="832" aria-hidden="true"></canvas>
     </div>
 
 
@@ -383,6 +384,7 @@ J'ai hâte de partager mes créations avec vous ! 🌸</p>
 </div>
 
 <div id="toast" class="toast"></div>
+<script src="assets/logo-intro.js?v=20261228e"></script>
 <script src="assets/app.js?v=20261228a"></script>
 </body>
 </html>

@@ -193,9 +193,38 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(30,45,74,0.08); }
 
 /* SVG logo cigogne */
 .hero-logo {
-  animation: floatIn 1s ease forwards;
-  opacity: 0;
+  position: relative;
+  width: clamp(180px, 35vw, 260px);
   margin-bottom: 32px;
+  opacity: 1;
+}
+.hero-logo .logo-final {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 24px rgba(30,45,74,0.12));
+}
+.hero-logo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-logo.is-playing .logo-final { opacity: 0; }
+.hero-logo.is-playing canvas { opacity: 1; }
+.hero-logo:not(.is-playing) canvas { display: none; }
+.hero.logo-intro .hero-title { animation-delay: 2.55s; }
+.hero.logo-intro .hero-sub { animation-delay: 2.7s; }
+.hero.logo-intro .hero-desc { animation-delay: 2.85s; }
+.hero.logo-intro .hero-cta { animation-delay: 3s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo canvas { display: none; }
+  .hero-logo .logo-final { opacity: 1; }
+  .hero.logo-intro .hero-title,
+  .hero.logo-intro .hero-sub,
+  .hero.logo-intro .hero-desc,
+  .hero.logo-intro .hero-cta { animation-delay: 0.2s; }
 }
 @keyframes floatIn {
   from { opacity: 0; transform: translateY(20px); }
