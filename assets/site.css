@@ -1267,9 +1267,6 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(30,45,74,0.08); }
   isolation: isolate;
 }
 
-/* hero bg handled by canvas */
-  50% { opacity: 1; }
-}
 /* ── INFO LIVRAISON (sous le bandeau Douce Grâce, toujours visible) ── */
 .ship-info {
   flex-basis: 100%;
@@ -1285,11 +1282,17 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(30,45,74,0.08); }
 }
 .ship-info.show { display: block; }
 .ship-info.free { background: #e6f2ec; border-color: #bfdcc9; color: #2e6b4f; font-weight: 600; }
-body.ship-info-on .hero { padding-top: 155px; }
-body.ship-info-on .shop-header { padding-top: 135px; }
+.hero,
+.shop-header {
+  padding-top: var(--nav-offset, 120px);
+}
 @media (max-width: 768px) {
-  body.ship-info-on .hero { padding-top: 140px; }
-  body.ship-info-on .shop-header { padding-top: 120px; }
+  .ship-info {
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+    padding: 8px 12px;
+  }
 }
 
 .toast {

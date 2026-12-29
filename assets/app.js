@@ -200,6 +200,12 @@ function cartAfterPromo() {
   const sub = cartSubtotal();
   return sub - (appliedPromo ? sub * (appliedPromo / 100) : 0);
 }
+function syncNavOffset() {
+  const nav = document.getElementById('main-nav');
+  if (!nav) return;
+  const gap = window.innerWidth <= 768 ? 16 : 20;
+  document.documentElement.style.setProperty('--nav-offset', (nav.offsetHeight + gap) + 'px');
+}
 function updateShipBanner() {
   const info = document.getElementById('ship-info');
   if (!info || !SHIP_CONFIG_READY) return;
@@ -212,13 +218,17 @@ function updateShipBanner() {
     const rest = (SHIP_CONFIG.freeShippingMin - after).toFixed(2).replace('.', ',');
     info.innerHTML = "🚚 Livraison offerte dès " + String(SHIP_CONFIG.freeShippingMin).replace('.', ',') + " € d'achat" + (cart.length ? " — plus que " + rest + " €" : "") + " · France métropolitaine";
   }
+  syncNavOffset();
 }
 function showShipBanner() {
   const info = document.getElementById('ship-info');
   if (info) info.classList.add('show');
   document.body.classList.add('ship-info-on');
   updateShipBanner();
+  syncNavOffset();
 }
+window.addEventListener('resize', syncNavOffset);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncNavOffset);
 async function loadShipConfig() {
   if (SHIP_CONFIG_READY) showShipBanner();
   try {
@@ -278,6 +288,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (document.getElementById('fabrics-grid')) loadFabricsFromSheet();
   else prechargerTissus();
   loadShipConfig();
+  syncNavOffset();
   handleStripeReturn();
 });
 
