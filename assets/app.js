@@ -866,8 +866,7 @@ async function searchRelays() {
             <span class="relay-name">${escapeHtml(r.name)}</span>
             <span class="relay-addr">${escapeHtml(r.address)}</span>
           </span>
-        </label>`).join('') + '</div>'
-        + '<div class="relay-note">💡 Vous pourrez toujours préciser votre point relais préféré dans les remarques.</div>';
+        </label>`).join('') + '</div>';
       return;
     }
 
