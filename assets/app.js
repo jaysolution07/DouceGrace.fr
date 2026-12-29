@@ -790,7 +790,7 @@ function openOrder() {
     `).join('')}
     ${appliedPromo ? `<div class="modal-order-item"><span>Promo ${appliedPromoCode} (−${appliedPromo}%)</span><span>−${(sub * appliedPromo / 100).toFixed(2)} €</span></div>` : ''}
     <div class="modal-order-item"><span>Livraison (France)</span><span>${shipping === 0 ? 'Offerte 🎉' : shipping.toFixed(2) + ' €'}</span></div>
-    <div class="modal-order-total"><span>Total TTC</span><span>${total.toFixed(2)} €</span></div>
+    <div class="modal-order-total"><span>Total</span><span>${total.toFixed(2)} €</span></div>
   `;
   document.getElementById('order-overlay').classList.add('active');
   toggleCart();
