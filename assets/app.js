@@ -2,7 +2,7 @@
 // ══════════════════════════════════
 //  CONFIG — colle ton URL Apps Script ici après déploiement
 // ══════════════════════════════════
-const GAS_URL = "https://script.google.com/macros/s/AKfycbzC2zM9G4rgXWK5YyFpIw4b6xQDciw_FbMvZ3Sq_oefyeXOGTHBIh-xzUW-f4bc4NLw/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbz5S_lkHIEd0c2UMhYqVPuua1jwDdCDB2dcf9SdvXdYrcMg1V6IqL7rdID7vFtP2LZL/exec";
 
 // Convertit toute URL Google Drive en URL d'image directe (lh3 = sans redirection)
 function imgSrc(url, width) {
